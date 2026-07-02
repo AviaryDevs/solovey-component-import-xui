@@ -1,10 +1,12 @@
+//go:build !minimal
+
 package importxui
 
 import (
 	"context"
 	"time"
 
-	"github.com/MalenkiySolovey/solovey-ui/database/importxui/source"
+	"github.com/MalenkiySolovey/solovey-ui/components/import-xui/database/source"
 	"github.com/MalenkiySolovey/solovey-ui/database/model"
 	dbsqlite "github.com/MalenkiySolovey/solovey-ui/database/sqlite"
 
