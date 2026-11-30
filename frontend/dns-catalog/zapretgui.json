@@ -1,0 +1,919 @@
+{
+  "source": {
+    "version": "21.1.7.315",
+    "commit": "3d4778f97cdb965fc82e34648a97c1325d942eae",
+    "repository": "https://git2.zapret.moe/zapretdiscordyoutube/zapretgui",
+    "published": "2026-11-29T12:26:58+03:00",
+    "license": "MIT",
+    "files": {
+      "providers": {
+        "path": "src/dns/dns_providers.py",
+        "blob": "ae24b3ccaed703cf5328bea8316ad19acba8bcc7"
+      },
+      "project": {
+        "path": "src/config/zapret_dns.py",
+        "blob": "3bac4f9d62fe37bdbbad064f5600487c6f339634"
+      },
+      "stamps": {
+        "path": "src/dns/local_proxy_catalog.py",
+        "blob": "e285dfb36e1b4a05d629e1d3128b3575bf9f2b24"
+      },
+      "license": {
+        "path": "docs/LICENSE",
+        "blob": "04eabef00ef54c9e7c9722ff44553f08e91f631c"
+      }
+    }
+  },
+  "providers": [
+    {
+      "group": "popular",
+      "name": "Cloudflare",
+      "ipv4": [
+        "1.1.1.1",
+        "1.0.0.1"
+      ],
+      "ipv6": [
+        "2606:4700:4700::1111",
+        "2606:4700:4700::1001"
+      ],
+      "doh": "https://cloudflare-dns.com/dns-query",
+      "dot": "cloudflare-dns.com",
+      "sourceNote": "Быстрый и приватный",
+      "dnssec": true,
+      "status": "blocked",
+      "dohAddresses": [
+        "1.1.1.1",
+        "1.0.0.1",
+        "2606:4700:4700::1111",
+        "2606:4700:4700::1001"
+      ]
+    },
+    {
+      "group": "popular",
+      "name": "Google DNS",
+      "ipv4": [
+        "8.8.8.8",
+        "8.8.4.4"
+      ],
+      "ipv6": [
+        "2001:4860:4860::8888",
+        "2001:4860:4860::8844"
+      ],
+      "doh": "https://dns.google/dns-query",
+      "dot": "dns.google",
+      "sourceNote": "Надёжный",
+      "dnssec": true,
+      "status": "blocked",
+      "dohAddresses": [
+        "8.8.8.8",
+        "8.8.4.4",
+        "2001:4860:4860::8888",
+        "2001:4860:4860::8844"
+      ]
+    },
+    {
+      "group": "popular",
+      "name": "Яндекс DNS",
+      "ipv4": [
+        "77.88.8.8",
+        "77.88.8.1"
+      ],
+      "ipv6": [
+        "2a02:6b8::feed:0ff",
+        "2a02:6b8:0:1::feed:0ff"
+      ],
+      "doh": "https://common.dot.dns.yandex.net/dns-query",
+      "dot": "common.dot.dns.yandex.net",
+      "sourceNote": "Российский, быстрый",
+      "dohAddresses": [
+        "77.88.8.8",
+        "77.88.8.1",
+        "2a02:6b8::feed:0ff",
+        "2a02:6b8:0:1::feed:0ff"
+      ]
+    },
+    {
+      "group": "security",
+      "name": "Quad9",
+      "ipv4": [
+        "9.9.9.9",
+        "149.112.112.112"
+      ],
+      "ipv6": [
+        "2620:fe::fe",
+        "2620:fe::9"
+      ],
+      "doh": "https://dns.quad9.net/dns-query",
+      "dot": "dns.quad9.net",
+      "sourceNote": "Антивирус",
+      "dnssec": true,
+      "dohAddresses": [
+        "9.9.9.9",
+        "149.112.112.112",
+        "2620:fe::fe",
+        "2620:fe::9"
+      ]
+    },
+    {
+      "group": "security",
+      "name": "AdGuard",
+      "ipv4": [
+        "94.140.14.14",
+        "94.140.15.15"
+      ],
+      "ipv6": [
+        "2a10:50c0::ad1:ff",
+        "2a10:50c0::ad2:ff"
+      ],
+      "doh": "https://dns.adguard-dns.com/dns-query",
+      "dot": "dns.adguard-dns.com",
+      "sourceNote": "Без рекламы",
+      "dnssec": true,
+      "status": "at_risk",
+      "dohAddresses": [
+        "94.140.14.14",
+        "94.140.15.15",
+        "2a10:50c0::ad1:ff",
+        "2a10:50c0::ad2:ff"
+      ]
+    },
+    {
+      "group": "security",
+      "name": "AdGuard Семейный",
+      "ipv4": [
+        "94.140.14.15",
+        "94.140.15.16"
+      ],
+      "ipv6": [
+        "2a10:50c0::bad1:ff",
+        "2a10:50c0::bad2:ff"
+      ],
+      "doh": "https://family.adguard-dns.com/dns-query",
+      "dot": "family.adguard-dns.com",
+      "sourceNote": "Без рекламы и 18+",
+      "dnssec": true,
+      "status": "at_risk",
+      "dohAddresses": [
+        "94.140.14.15",
+        "94.140.15.16",
+        "2a10:50c0::bad1:ff",
+        "2a10:50c0::bad2:ff"
+      ]
+    },
+    {
+      "group": "security",
+      "name": "OpenDNS",
+      "ipv4": [
+        "208.67.222.222",
+        "208.67.220.220"
+      ],
+      "ipv6": [
+        "2620:119:35::35",
+        "2620:119:53::53"
+      ],
+      "doh": "https://doh.opendns.com/dns-query",
+      "dot": "dns.opendns.com",
+      "sourceNote": "Фильтрация",
+      "dnssec": true,
+      "status": "at_risk",
+      "dohAddresses": [
+        "208.67.222.222",
+        "208.67.220.220",
+        "2620:119:35::35",
+        "2620:119:53::53"
+      ]
+    },
+    {
+      "group": "security",
+      "name": "Яндекс Безопасный",
+      "ipv4": [
+        "77.88.8.88",
+        "77.88.8.2"
+      ],
+      "ipv6": [
+        "2a02:6b8::feed:bad",
+        "2a02:6b8:0:1::feed:bad"
+      ],
+      "doh": "https://safe.dot.dns.yandex.net/dns-query",
+      "dot": "safe.dot.dns.yandex.net",
+      "sourceNote": "Антивирус, российский",
+      "dohAddresses": [
+        "77.88.8.88",
+        "77.88.8.2",
+        "2a02:6b8::feed:bad",
+        "2a02:6b8:0:1::feed:bad"
+      ]
+    },
+    {
+      "group": "security",
+      "name": "Яндекс Семейный",
+      "ipv4": [
+        "77.88.8.7",
+        "77.88.8.3"
+      ],
+      "ipv6": [
+        "2a02:6b8::feed:a11",
+        "2a02:6b8:0:1::feed:a11"
+      ],
+      "doh": "https://family.dot.dns.yandex.net/dns-query",
+      "dot": "family.dot.dns.yandex.net",
+      "sourceNote": "Без 18+, российский",
+      "dohAddresses": [
+        "77.88.8.7",
+        "77.88.8.3",
+        "2a02:6b8::feed:a11",
+        "2a02:6b8:0:1::feed:a11"
+      ]
+    },
+    {
+      "group": "security",
+      "name": "BI.ZONE",
+      "ipv4": [
+        "185.191.32.7",
+        "185.191.32.8"
+      ],
+      "ipv6": [],
+      "doh": "https://public.sdns.bi.zone/9c0205cf-e32e-418e-adc0-e2575ebcf394",
+      "dot": "public.sdns.bi.zone",
+      "sourceNote": "Антивирус, российский",
+      "dnssec": true,
+      "dohAddresses": [
+        "185.191.32.7",
+        "185.191.32.8"
+      ]
+    },
+    {
+      "group": "security",
+      "name": "DNS4EU Защитный",
+      "ipv4": [
+        "86.54.11.1",
+        "86.54.11.201"
+      ],
+      "ipv6": [
+        "2a13:1001::86:54:11:1",
+        "2a13:1001::86:54:11:201"
+      ],
+      "doh": "https://protective.joindns4.eu/dns-query",
+      "dot": "protective.joindns4.eu",
+      "sourceNote": "Антивирус, Евросоюз",
+      "dnssec": true,
+      "dohAddresses": [
+        "86.54.11.1",
+        "86.54.11.201",
+        "2a13:1001::86:54:11:1",
+        "2a13:1001::86:54:11:201"
+      ]
+    },
+    {
+      "group": "security",
+      "name": "CleanBrowsing",
+      "ipv4": [
+        "185.228.168.9",
+        "185.228.169.9"
+      ],
+      "ipv6": [
+        "2a0d:2a00:1::2",
+        "2a0d:2a00:2::2"
+      ],
+      "doh": "https://doh.cleanbrowsing.org/doh/security-filter/",
+      "dot": "security-filter-dns.cleanbrowsing.org",
+      "sourceNote": "Антивирус",
+      "dnssec": true,
+      "dohAddresses": [
+        "185.228.168.9",
+        "185.228.169.9",
+        "2a0d:2a00:1::2",
+        "2a0d:2a00:2::2"
+      ]
+    },
+    {
+      "group": "security",
+      "name": "Control D Без рекламы",
+      "ipv4": [
+        "76.76.2.2",
+        "76.76.10.2"
+      ],
+      "ipv6": [
+        "2606:1a40::2",
+        "2606:1a40:1::2"
+      ],
+      "doh": "https://freedns.controld.com/p2",
+      "sourceNote": "Без рекламы и слежки",
+      "dnssec": true,
+      "dohAddresses": [
+        "76.76.2.2",
+        "76.76.10.2",
+        "2606:1a40::2",
+        "2606:1a40:1::2"
+      ]
+    },
+    {
+      "group": "independent",
+      "name": "Dns.SB",
+      "ipv4": [
+        "185.222.222.222",
+        "45.11.45.11"
+      ],
+      "ipv6": [
+        "2a09::",
+        "2a11::"
+      ],
+      "doh": "https://doh.sb/dns-query",
+      "dot": "dot.sb",
+      "sourceNote": "Без цензуры",
+      "dnssec": true,
+      "dohAddresses": [
+        "185.222.222.222",
+        "45.11.45.11",
+        "2a09::",
+        "2a11::"
+      ]
+    },
+    {
+      "group": "independent",
+      "name": "dnsdoh.art",
+      "ipv4": [
+        "194.180.189.33"
+      ],
+      "ipv6": [],
+      "doh": "https://dnsdoh.art/dns-query",
+      "dot": "dnsdoh.art",
+      "sourceNote": "Без рекламы и записи",
+      "dnssec": true,
+      "dohAddresses": [
+        "194.180.189.33"
+      ]
+    },
+    {
+      "group": "independent",
+      "name": "Control D",
+      "ipv4": [
+        "76.76.2.0",
+        "76.76.10.0"
+      ],
+      "ipv6": [
+        "2606:1a40::",
+        "2606:1a40:1::"
+      ],
+      "doh": "https://freedns.controld.com/p0",
+      "sourceNote": "Без фильтров и записи",
+      "dnssec": true,
+      "dohAddresses": [
+        "76.76.2.0",
+        "76.76.10.0",
+        "2606:1a40::",
+        "2606:1a40:1::"
+      ]
+    },
+    {
+      "group": "independent",
+      "name": "DNS4EU",
+      "ipv4": [
+        "86.54.11.100",
+        "86.54.11.200"
+      ],
+      "ipv6": [
+        "2a13:1001::86:54:11:100",
+        "2a13:1001::86:54:11:200"
+      ],
+      "doh": "https://unfiltered.joindns4.eu/dns-query",
+      "dot": "unfiltered.joindns4.eu",
+      "sourceNote": "Без фильтров, Евросоюз",
+      "dnssec": true,
+      "dohAddresses": [
+        "86.54.11.100",
+        "86.54.11.200",
+        "2a13:1001::86:54:11:100",
+        "2a13:1001::86:54:11:200"
+      ]
+    },
+    {
+      "group": "independent",
+      "name": "Gcore",
+      "ipv4": [
+        "95.85.95.85",
+        "2.56.220.2"
+      ],
+      "ipv6": [
+        "2a03:90c0:999d::1",
+        "2a03:90c0:9992::1"
+      ],
+      "doh": "https://gcoredns.com/dns-query",
+      "dot": "gcoredns.com",
+      "sourceNote": "Быстрый, без записи",
+      "dohAddresses": [
+        "95.85.95.85",
+        "2.56.220.2",
+        "2a03:90c0:999d::1",
+        "2a03:90c0:9992::1"
+      ]
+    },
+    {
+      "group": "independent",
+      "name": "DNS.Watch",
+      "ipv4": [
+        "84.200.69.80",
+        "84.200.70.40"
+      ],
+      "ipv6": [
+        "2001:1608:10:25::1c04:b12f",
+        "2001:1608:10:25::9249:d69b"
+      ],
+      "sourceNote": "Без цензуры и записи",
+      "dnssec": true
+    },
+    {
+      "group": "independent",
+      "name": "UltraDNS",
+      "ipv4": [
+        "64.6.64.6",
+        "64.6.65.6"
+      ],
+      "ipv6": [
+        "2620:74:1b::1:1",
+        "2620:74:1c::2:2"
+      ],
+      "sourceNote": "Надёжный, без фильтров",
+      "dnssec": true
+    },
+    {
+      "group": "independent",
+      "name": "CZ.NIC",
+      "ipv4": [
+        "193.17.47.1",
+        "185.43.135.1"
+      ],
+      "ipv6": [
+        "2001:148f:ffff::1",
+        "2001:148f:fffe::1"
+      ],
+      "doh": "https://odvr.nic.cz/dns-query",
+      "dot": "odvr.nic.cz",
+      "sourceNote": "Без фильтров, Чехия",
+      "dnssec": true,
+      "dohAddresses": [
+        "193.17.47.1",
+        "185.43.135.1",
+        "2001:148f:ffff::1",
+        "2001:148f:fffe::1"
+      ]
+    },
+    {
+      "group": "independent",
+      "name": "CIRA Canadian Shield",
+      "ipv4": [
+        "149.112.121.10",
+        "149.112.122.10"
+      ],
+      "ipv6": [
+        "2620:10a:80bb::10",
+        "2620:10a:80bc::10"
+      ],
+      "doh": "https://private.canadianshield.cira.ca/dns-query",
+      "dot": "private.canadianshield.cira.ca",
+      "sourceNote": "Без фильтров, Канада",
+      "dnssec": true,
+      "dohAddresses": [
+        "149.112.121.10",
+        "149.112.122.10",
+        "2620:10a:80bb::10",
+        "2620:10a:80bc::10"
+      ]
+    },
+    {
+      "group": "independent",
+      "name": "Freifunk München",
+      "ipv4": [
+        "5.1.66.255",
+        "185.150.99.255"
+      ],
+      "ipv6": [
+        "2001:678:e68:f000::",
+        "2001:678:ed0:f000::"
+      ],
+      "doh": "https://doh.ffmuc.net/dns-query",
+      "dot": "dot.ffmuc.net",
+      "sourceNote": "Без цензуры и записи",
+      "dnssec": true,
+      "dohAddresses": [
+        "5.1.66.255",
+        "185.150.99.255",
+        "2001:678:e68:f000::",
+        "2001:678:ed0:f000::"
+      ]
+    },
+    {
+      "group": "independent",
+      "name": "StormyCloud",
+      "ipv4": [
+        "23.128.248.2",
+        "23.128.248.4"
+      ],
+      "ipv6": [
+        "2602:fc05::2",
+        "2602:fc05::4"
+      ],
+      "doh": "https://dns.stormycloud.org/dns-query",
+      "sourceNote": "Без цензуры и записи",
+      "dnssec": true,
+      "dohAddresses": [
+        "23.128.248.2",
+        "23.128.248.4",
+        "2602:fc05::2",
+        "2602:fc05::4"
+      ]
+    },
+    {
+      "group": "independent",
+      "name": "dnsforge.de",
+      "ipv4": [
+        "176.9.93.198",
+        "176.9.1.117"
+      ],
+      "ipv6": [
+        "2a01:4f8:151:34aa::198",
+        "2a01:4f8:141:316d::117"
+      ],
+      "doh": "https://dnsforge.de/dns-query",
+      "dot": "dnsforge.de",
+      "sourceNote": "Без рекламы и записи",
+      "dnssec": true,
+      "dohAddresses": [
+        "176.9.93.198",
+        "176.9.1.117",
+        "2a01:4f8:151:34aa::198",
+        "2a01:4f8:141:316d::117"
+      ]
+    },
+    {
+      "group": "independent",
+      "name": "Surfshark DNS",
+      "ipv4": [
+        "194.169.169.169"
+      ],
+      "ipv6": [
+        "2a09:a707:169::"
+      ],
+      "doh": "https://dns.surfsharkdns.com/dns-query",
+      "dot": "dns.surfsharkdns.com",
+      "sourceNote": "Без записи запросов",
+      "dohAddresses": [
+        "194.169.169.169",
+        "2a09:a707:169::"
+      ]
+    },
+    {
+      "group": "independent",
+      "name": "Wikimedia DNS",
+      "ipv4": [
+        "185.71.138.138"
+      ],
+      "ipv6": [
+        "2001:67c:930::1"
+      ],
+      "doh": "https://wikimedia-dns.org/dns-query",
+      "dot": "wikimedia-dns.org",
+      "sourceNote": "Без фильтров, Википедия",
+      "dnssec": true,
+      "encryptedOnly": true,
+      "dohAddresses": [
+        "185.71.138.138",
+        "2001:67c:930::1"
+      ]
+    },
+    {
+      "group": "specialized",
+      "name": "Zapret DNS",
+      "ipv4": [
+        "104.21.15.208",
+        "172.67.164.60"
+      ],
+      "ipv6": [],
+      "doh": "https://dns.zapret.moe/dns-query",
+      "sourceNote": "Нейросети и Spotify",
+      "dnssec": true,
+      "encryptedOnly": true,
+      "dohAddresses": [
+        "104.21.15.208",
+        "172.67.164.60"
+      ]
+    },
+    {
+      "group": "specialized",
+      "name": "Comss DNS",
+      "ipv4": [
+        "83.220.169.155",
+        "212.109.195.93"
+      ],
+      "ipv6": [],
+      "doh": "https://dns.comss.one/dns-query",
+      "dot": "dns.comss.one",
+      "sourceNote": "Нейросети, без рекламы",
+      "addressesByName": true,
+      "dohAddresses": [
+        "83.220.169.155",
+        "212.109.195.93"
+      ]
+    },
+    {
+      "group": "specialized",
+      "name": "AstraCat",
+      "ipv4": [
+        "135.106.217.200",
+        "135.106.197.22"
+      ],
+      "ipv6": [],
+      "doh": "https://dns.astracat.network/dns-query",
+      "dot": "dns.astracat.network",
+      "sourceNote": "ChatGPT, без рекламы",
+      "dnssec": true,
+      "addressesByName": true,
+      "dohAddresses": [
+        "135.106.217.200",
+        "135.106.197.22"
+      ]
+    },
+    {
+      "group": "specialized",
+      "name": "GeoHide",
+      "ipv4": [
+        "193.233.112.67",
+        "193.233.112.68"
+      ],
+      "ipv6": [],
+      "doh": "https://geohide.ru/dns-query",
+      "dot": "geohide.ru",
+      "sourceNote": "ChatGPT, Grok, Notion",
+      "addressesByName": true,
+      "dohAddresses": [
+        "193.233.112.67",
+        "193.233.112.68"
+      ]
+    },
+    {
+      "group": "specialized",
+      "name": "GeoHide EU",
+      "ipv4": [
+        "5.175.161.3",
+        "5.175.161.40"
+      ],
+      "ipv6": [],
+      "doh": "https://eu.geohide.ru/dns-query",
+      "dot": "eu.geohide.ru",
+      "sourceNote": "ChatGPT, узлы в Европе",
+      "addressesByName": true,
+      "dohAddresses": [
+        "5.175.161.3",
+        "5.175.161.40"
+      ]
+    },
+    {
+      "group": "specialized",
+      "name": "GeoHide US",
+      "ipv4": [
+        "192.255.159.240",
+        "192.255.159.241"
+      ],
+      "ipv6": [],
+      "doh": "https://us.geohide.ru/dns-query",
+      "dot": "us.geohide.ru",
+      "sourceNote": "ChatGPT, узлы в США",
+      "addressesByName": true,
+      "dohAddresses": [
+        "192.255.159.240",
+        "192.255.159.241"
+      ]
+    },
+    {
+      "group": "specialized",
+      "name": "Malw.link",
+      "ipv4": [
+        "179.254.166.171",
+        "164.5.224.81"
+      ],
+      "ipv6": [
+        "2a12:bec4:1bb0:27dd::2",
+        "2a13:82c0:0:d::3"
+      ],
+      "doh": "https://dns.malw.link/dns-query",
+      "dot": "dns.malw.link",
+      "sourceNote": "Нейросети и сайты",
+      "addressesByName": true,
+      "dohAddresses": [
+        "179.254.166.171",
+        "164.5.224.81",
+        "2a12:bec4:1bb0:27dd::2",
+        "2a13:82c0:0:d::3"
+      ]
+    },
+    {
+      "group": "specialized",
+      "name": "Bezmezhau",
+      "ipv4": [
+        "143.20.64.55",
+        "31.58.216.201"
+      ],
+      "ipv6": [],
+      "doh": "https://dns.bezmezhau.com/dns-query",
+      "dot": "dns.bezmezhau.com",
+      "sourceNote": "ChatGPT и Claude",
+      "addressesByName": true,
+      "dohAddresses": [
+        "143.20.64.55",
+        "31.58.216.201"
+      ]
+    },
+    {
+      "group": "specialized",
+      "name": "DNS-AI",
+      "ipv4": [
+        "192.144.59.14",
+        "186.246.49.127"
+      ],
+      "ipv6": [
+        "2a0d:8480:0:67c::14",
+        "2a0a:2b41:0:500d::53"
+      ],
+      "doh": "https://dns.dns-ai.ru/dns-query",
+      "dot": "dns.dns-ai.ru",
+      "sourceNote": "Нейросети, без рекламы",
+      "dnssec": true,
+      "encryptedOnly": true,
+      "addressesByName": true,
+      "dohAddresses": [
+        "192.144.59.14",
+        "186.246.49.127",
+        "2a0d:8480:0:67c::14",
+        "2a0a:2b41:0:500d::53"
+      ]
+    },
+    {
+      "group": "other",
+      "name": "НСДИ",
+      "ipv4": [
+        "195.208.6.1",
+        "195.208.7.1"
+      ],
+      "ipv6": [
+        "2a0c:a9c7:a::1",
+        "2a0c:a9c7:b::1"
+      ],
+      "sourceNote": "Не рекомендую, РКН-тян будет рада",
+      "limitedSourceEvidence": true
+    }
+  ],
+  "dnscrypt": [
+    {
+      "name": "quad9-dnscrypt-ip4-nofilter-pri",
+      "operator": "quad9",
+      "stamp": "sdns://AQcAAAAAAAAADTkuOS45LjEwOjg0NDMgZ8hHuMh1jNEgJFVDvnVnRt803x2EwAuMRwNo34Idhj4ZMi5kbnNjcnlwdC1jZXJ0LnF1YWQ5Lm5ldA",
+      "address": "9.9.9.10:8443",
+      "family": "IPv4"
+    },
+    {
+      "name": "scaleway-fr",
+      "operator": "scaleway",
+      "stamp": "sdns://AQcAAAAAAAAADjIxMi40Ny4yMjguMTM2IOgBuE6mBr-wusDOQ0RbsV66ZLAvo8SqMa4QY2oHkDJNHzIuZG5zY3J5cHQtY2VydC5mci5kbnNjcnlwdC5vcmc",
+      "address": "212.47.228.136",
+      "family": "IPv4"
+    },
+    {
+      "name": "scaleway-ams",
+      "operator": "scaleway",
+      "stamp": "sdns://AQcAAAAAAAAADTUxLjE1LjEyMi4yNTAg6Q3ZfapcbHgiHKLF7QFoli0Ty1Vsz3RXs1RUbxUrwZAcMi5kbnNjcnlwdC1jZXJ0LnNjYWxld2F5LWFtcw",
+      "address": "51.15.122.250",
+      "family": "IPv4"
+    },
+    {
+      "name": "dct-de",
+      "operator": "dct",
+      "stamp": "sdns://AQcAAAAAAAAADzE5NC4xNjQuMTk0LjIxNiACT6z2dYj94msaKqctjIpBaeDHG2JVOfPTqDH_0KzZkBYyLmRuc2NyeXB0LWNlcnQuZGN0LWRl",
+      "address": "194.164.194.216",
+      "family": "IPv4"
+    },
+    {
+      "name": "dct-fr",
+      "operator": "dct",
+      "stamp": "sdns://AQcAAAAAAAAADTQ1LjE0Ny45OC4yMjMgxrLxuUBUIK0uhJptc75BSbkhou5kHDMi2p4AHf0zHgMWMi5kbnNjcnlwdC1jZXJ0LmRjdC1mcg",
+      "address": "45.147.98.223",
+      "family": "IPv4"
+    },
+    {
+      "name": "nwps.fi",
+      "operator": "nwps",
+      "stamp": "sdns://AQcAAAAAAAAAEzk1LjIxNi4xMzguMTQxOjg0NDMguorzbtc_JWEU0KBhGLZWuvInIeGd-R5CcEHYS-SIz7cXMi5kbnNjcnlwdC1jZXJ0Lm53cHMuZmk",
+      "address": "95.216.138.141:8443",
+      "family": "IPv4"
+    },
+    {
+      "name": "serbica",
+      "operator": "serbica",
+      "stamp": "sdns://AQcAAAAAAAAAEzE4NS42Ni4xNDMuMTc4OjUzNTMg-Y2MQmGOXiggAEKulN-ITGEn_Kj3TIP1UK1X2wh3o7wXMi5kbnNjcnlwdC1jZXJ0LnNlcmJpY2E",
+      "address": "185.66.143.178:5353",
+      "family": "IPv4"
+    },
+    {
+      "name": "dnscry.pt-moscow-ipv4",
+      "operator": "dnscry.pt",
+      "stamp": "sdns://AQcAAAAAAAAADjkzLjE4My4xMDYuMjIyIBQ6uCceRUNVJGFB1kGltuW_Jr2Nsizvc06BfMI30iIBGTIuZG5zY3J5cHQtY2VydC5kbnNjcnkucHQ",
+      "address": "93.183.106.222",
+      "family": "IPv4"
+    },
+    {
+      "name": "dnscry.pt-frankfurt-ipv4",
+      "operator": "dnscry.pt",
+      "stamp": "sdns://AQcAAAAAAAAADDQ1LjgyLjEyMC42MSD79MPkuIliP7zrXMgYVK5wcSD_shP7dPfHx9haFaux6RkyLmRuc2NyeXB0LWNlcnQuZG5zY3J5LnB0",
+      "address": "45.82.120.61",
+      "family": "IPv4"
+    },
+    {
+      "name": "dnscry.pt-helsinki-ipv4",
+      "operator": "dnscry.pt",
+      "stamp": "sdns://AQcAAAAAAAAADjM3LjIyOC4xMjkuMTYwIPlYPWSML8DlYbkp1ycL3CBER_3aJHp7GLvX_TRvbojGGTIuZG5zY3J5cHQtY2VydC5kbnNjcnkucHQ",
+      "address": "37.228.129.160",
+      "family": "IPv4"
+    },
+    {
+      "name": "dnscry.pt-amsterdam-ipv4",
+      "operator": "dnscry.pt",
+      "stamp": "sdns://AQcAAAAAAAAADjE5OC4xNDAuMTQxLjQ2IFqbafOxgXuKwOgYxQ6XUqHWkMUt_5LI2nDkdVFU5hm7GTIuZG5zY3J5cHQtY2VydC5kbnNjcnkucHQ",
+      "address": "198.140.141.46",
+      "family": "IPv4"
+    },
+    {
+      "name": "dnscry.pt-warsaw-ipv4",
+      "operator": "dnscry.pt",
+      "stamp": "sdns://AQcAAAAAAAAADTE5NS4zLjIyMS4xNjIg9OBpbJKxZJGY-YUI3xWNXp-k_MgEzf9NFZruBsmXR7oZMi5kbnNjcnlwdC1jZXJ0LmRuc2NyeS5wdA",
+      "address": "195.3.221.162",
+      "family": "IPv4"
+    },
+    {
+      "name": "dnscry.pt-istanbul-ipv4",
+      "operator": "dnscry.pt",
+      "stamp": "sdns://AQcAAAAAAAAADzE4OC4xMzIuMTkyLjE2OCBcrSjt8C0Ztuqwxafp4VzylDf9N_disPrgL1m4GNX6XRkyLmRuc2NyeXB0LWNlcnQuZG5zY3J5LnB0",
+      "address": "188.132.192.168",
+      "family": "IPv4"
+    },
+    {
+      "name": "cs-de",
+      "operator": "cryptostorm",
+      "stamp": "sdns://AQcAAAAAAAAACzE0Ni43MC44Mi4zIDEzcq1ZVjLCQWuHLwmPhRvduWUoTGy-mk8ZCWQw26laHjIuZG5zY3J5cHQtY2VydC5jcnlwdG9zdG9ybS5pcw",
+      "address": "146.70.82.3",
+      "family": "IPv4"
+    },
+    {
+      "name": "cs-finland",
+      "operator": "cryptostorm",
+      "stamp": "sdns://AQcAAAAAAAAADTgzLjE0My4yNDIuNDMgMTNyrVlWMsJBa4cvCY-FG925ZShMbL6aTxkJZDDbqVoeMi5kbnNjcnlwdC1jZXJ0LmNyeXB0b3N0b3JtLmlz",
+      "address": "83.143.242.43",
+      "family": "IPv4"
+    },
+    {
+      "name": "cs-nl",
+      "operator": "cryptostorm",
+      "stamp": "sdns://AQcAAAAAAAAADTE4NS4xMDcuODAuODQgMTNyrVlWMsJBa4cvCY-FG925ZShMbL6aTxkJZDDbqVoeMi5kbnNjcnlwdC1jZXJ0LmNyeXB0b3N0b3JtLmlz",
+      "address": "185.107.80.84",
+      "family": "IPv4"
+    }
+  ],
+  "excluded": {
+    "localModes": [
+      {
+        "name": "DNSCrypt",
+        "mode": "dnscrypt"
+      },
+      {
+        "name": "DNSCrypt анонимный",
+        "mode": "anonymized"
+      },
+      {
+        "name": "ODoH",
+        "mode": "odoh"
+      }
+    ],
+    "dnscryptRelays": [
+      "anon-cs-nl",
+      "anon-cs-finland",
+      "anon-cs-de",
+      "anon-cs-poland",
+      "anon-scaleway",
+      "anon-scaleway-ams",
+      "anon-serbica",
+      "anon-kama",
+      "anon-dnswarden-swiss",
+      "dnscry.pt-anon-frankfurt02-ipv4",
+      "dnscry.pt-anon-helsinki-ipv4",
+      "dnscry.pt-anon-amsterdam-ipv4",
+      "dnscry.pt-anon-riga-ipv4"
+    ],
+    "odohServers": [
+      "odoh-cloudflare",
+      "odoh-crypto-sx",
+      "odoh-snowstorm"
+    ],
+    "odohRelays": [
+      "odohrelay-crypto-sx",
+      "odohrelay-numa"
+    ]
+  }
+}

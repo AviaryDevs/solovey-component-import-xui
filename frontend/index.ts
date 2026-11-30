@@ -14,6 +14,11 @@ export function register() {
     ],
     slots: [
       {
+        slot: 'dns-servers:add-actions',
+        component: () => import('./dns-catalog/DnsCatalogAction.vue'),
+        order: 10,
+      },
+      {
         slot: 'backup-restore:actions',
         component: () => import('./BackupImportActions.vue'),
         order: 10,
