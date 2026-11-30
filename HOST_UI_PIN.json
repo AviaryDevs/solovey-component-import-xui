@@ -1,12 +1,13 @@
 {
   "repository": "MalenkiySolovey/solovey-frontend",
-  "sourceCommit": "2958828a473764e82311cddb31606fc76c3ad0ef",
+  "sourceCommit": "e159fdf5d4a88f9c005de5ba552c7b3e25b6b6d2",
   "apiVersion": "1.0",
   "files": {
     ".node-version": "f399c8bddb720028cf5d92150a8472ee9b47ba620915755b141a6d737ef55f6a",
     "package-lock.json": "ce5862abc08b48a100f25be49c345ac1a973d9f96b11a52af077195d3e64ffb0",
     "src/componentSystem/sdk.ts": "942a17c0ccbcd2f7073e13eefcf8053ccccb36487a96113bf1faa04d8989728b",
     "src/componentSystem/api.ts": "ea06e9056a2cc7a23615571b0b1cd0d34c7bfe1453f3c0a54f1d70b4ab7efac1",
-    "src/componentSystem/panelImport.ts": "8be7dcaef51528765bf0f2580e44129d403665aae4395b27ee3ffe4a948033be"
+    "src/componentSystem/panelImport.ts": "8be7dcaef51528765bf0f2580e44129d403665aae4395b27ee3ffe4a948033be",
+    "src/componentSystem/dnsServers.ts": "26381848b08e3f119f6d618498085850650c4e9e4734ba7fc88bd726bd581712"
   }
 }

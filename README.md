@@ -34,3 +34,11 @@ continues to authorize the same routes and issue the same Step-Up tokens.
   the canonical Rules/GeoData owner can fetch, validate, and cache them. The
   importer consumes the admitted bytes; it does not own a downloader,
   scheduler, or routing matcher.
+
+## DNS provider catalog
+
+The optional **Add from catalog** action on the DNS Servers page opens the standard DNS editor with a selected resolver. The active Core's capabilities determine which transports can be added. Save the editor and the DNS configuration to apply the change. The catalog performs no resolver queries or automatic updates.
+
+The MIT-licensed ZapretGUI data is pinned in `frontend/dns-catalog/zapretgui.json` alongside its license. Its named DoH endpoints and explicit static DoH templates preserve the source hostname for verified TLS. Named endpoints use the normal DNS bootstrap settings. The original direct DNSCrypt stamps are offered when the Core supports them. Local Windows proxy modes and relay transports are listed as exclusions. The snapshot excludes dynamically learned addresses.
+
+To regenerate the same snapshot from a Git repository containing the pinned commit, run `python3 tools/normalize-zapretgui-dns.py /path/to/zapretgui`.
