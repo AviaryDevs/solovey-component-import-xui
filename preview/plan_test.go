@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MalenkiySolovey/solovey-component-import-xui/mapping"
-	"github.com/MalenkiySolovey/solovey-component-import-xui/source"
+	"github.com/AviaryDevs/solovey-component-import-xui/mapping"
+	"github.com/AviaryDevs/solovey-component-import-xui/source"
 )
 
 func TestPreviewBlocksIncompleteSourceAndDependentClient(t *testing.T) {

@@ -25,6 +25,10 @@ including its locales. It uses the public SDK commit recorded in
 `HOST_UI_PIN.json`; source CI typechecks it against that checkout. The Panel
 continues to authorize the same routes and issue the same Step-Up tokens.
 
+CI takes the SDK checkout address from the checked-in source projection
+(`.github/solovey-sources.json`). The SDK pin retains its historical repository,
+commit and file hashes, which the pinned SDK uses to verify its own inputs.
+
 ### Source compatibility
 
 - Additional X-UI generations and `s-ui-x` / `s-ui-x-extended` need their

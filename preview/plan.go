@@ -6,7 +6,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 
-	"github.com/MalenkiySolovey/solovey-component-import-xui/mapping"
+	"github.com/AviaryDevs/solovey-component-import-xui/mapping"
 )
 
 const (

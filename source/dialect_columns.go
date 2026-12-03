@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/MalenkiySolovey/solovey-backend/storage/sqliteident"
+	"github.com/AviaryDevs/solovey-backend/storage/sqliteident"
 )
 
 // compatible panel forks diverge in their `inbounds` / `client_traffics` columns: vanilla

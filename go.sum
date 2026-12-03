@@ -1,7 +1,7 @@
-github.com/MalenkiySolovey/solovey-backend v0.1.1 h1:Om4WfZZrKxq/Bz6r25oNMeJEixUu7wPBfF/T/GR5urs=
-github.com/MalenkiySolovey/solovey-backend v0.1.1/go.mod h1:xTP4fs5T1LnPV/8r8H+Li97MsEFWkpy3T9ZRRJiZ8Ro=
-github.com/MalenkiySolovey/solovey-host v0.10.0 h1:jZePH9C8Pq/ziw4OI6HdUr/6iuAPN5KiLZcdGplLcj8=
-github.com/MalenkiySolovey/solovey-host v0.10.0/go.mod h1:BUYlv5O5C9TrMoulPD+aNflUfPccG7N9DAJilI3itXI=
+github.com/AviaryDevs/solovey-backend v0.1.6 h1:o6NE4eO4NI5ElbxneYLUjKK2F3zOKUAyAs0H4KrMX/o=
+github.com/AviaryDevs/solovey-backend v0.1.6/go.mod h1:pT4p+45Rz9DgGf5JeQBBulPjLa6yxsXZUp7JgC9+zWk=
+github.com/AviaryDevs/solovey-host v0.12.10 h1:1q3jKjKbiK0tMFb8wRIozBh95oiGk05NkGpDj9tkKQ4=
+github.com/AviaryDevs/solovey-host v0.12.10/go.mod h1:iT3hTnspkhFPNJ2W3fu41plWmM4UAOcOytUHoytXDpk=
 github.com/jinzhu/inflection v1.0.0 h1:K317FqzuhWc8YvSVlFMCCUb36O/S9MCKRDI7QkRKD/E=
 github.com/jinzhu/inflection v1.0.0/go.mod h1:h+uFLlag+Qp1Va5pdKtLDYj+kHp5pxUVkryuEj+Srlc=
 github.com/jinzhu/now v1.1.5 h1:/o9tlHleP7gOFmsnYNz3RGnqzefHA47wQpKrrdTIwXQ=

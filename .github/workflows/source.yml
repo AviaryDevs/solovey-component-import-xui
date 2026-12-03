@@ -32,6 +32,9 @@ jobs:
         with:
           go-version-file: go.mod
           cache-dependency-path: go.sum
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e
+        with:
+          node-version: '24.19.0'
       - name: Check formatting and immutable dependency inputs
         shell: bash
         run: |
@@ -39,12 +42,8 @@ jobs:
           test -z "$(gofmt -l $(git ls-files '*.go'))"
           go mod tidy -diff
           go mod verify
-          go list -deps -test ./... > "$RUNNER_TEMP/import-deps.txt"
-          if grep -E '^github.com/MalenkiySolovey/solovey-(ui|host|node|backend)(/|$)' "$RUNNER_TEMP/import-deps.txt" |
-            grep -vE '^github.com/MalenkiySolovey/solovey-backend/(security|entityidentity|storage/(model|sqliteident))$'; then
-            echo 'Import source must not link a Panel runtime or destination database owner.'
-            exit 1
-          fi
+          node --test tools/source-inputs.test.mjs
+          node tools/source-inputs.mjs deps
       - run: go test -race -count=1 ./...
       - run: go vet ./...
       - run: git diff --exit-code
@@ -60,10 +59,10 @@ jobs:
           persist-credentials: false
       - name: Read accepted Frontend SDK commit
         id: sdk
-        run: node -e "const fs=require('node:fs'),p=require('./HOST_UI_PIN.json');if(p.repository!=='MalenkiySolovey/solovey-frontend'||!/^[0-9a-f]{40}$/.test(p.sourceCommit))throw Error('invalid Frontend SDK pin');fs.appendFileSync(process.env.GITHUB_OUTPUT,'commit='+p.sourceCommit+'\n')"
+        run: node tools/source-inputs.mjs sdk >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          repository: MalenkiySolovey/solovey-frontend
+          repository: ${{ steps.sdk.outputs.repository }}
           ref: ${{ steps.sdk.outputs.commit }}
           path: .host-ui
           persist-credentials: false
