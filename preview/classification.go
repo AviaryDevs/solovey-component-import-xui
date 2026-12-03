@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/MalenkiySolovey/solovey-component-import-xui/mapping"
-	"github.com/MalenkiySolovey/solovey-component-import-xui/source"
+	"github.com/AviaryDevs/solovey-component-import-xui/mapping"
+	"github.com/AviaryDevs/solovey-component-import-xui/source"
 )
 
 // Classify annotates canonical preview items and blocks incomplete source mappings.

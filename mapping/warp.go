@@ -7,7 +7,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/MalenkiySolovey/solovey-backend/storage/model"
+	"github.com/AviaryDevs/solovey-backend/storage/model"
 )
 
 // xrayOutbound is a single entry of the source Xray config's outbounds array.

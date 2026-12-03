@@ -1,9 +1,9 @@
-module github.com/MalenkiySolovey/solovey-component-import-xui
+module github.com/AviaryDevs/solovey-component-import-xui
 
 go 1.26.11
 
 require (
-	github.com/MalenkiySolovey/solovey-backend v0.1.1
+	github.com/AviaryDevs/solovey-backend v0.1.6
 	github.com/mattn/go-sqlite3 v1.14.49
 	gorm.io/driver/sqlite v1.6.0
 	gorm.io/gorm v1.31.1

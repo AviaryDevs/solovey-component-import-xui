@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/MalenkiySolovey/solovey-component-import-xui/source"
+	"github.com/AviaryDevs/solovey-component-import-xui/source"
 )
 
 func TestRoutingProposalKeepsDNSOnlyAndSkipsEmpty(t *testing.T) {

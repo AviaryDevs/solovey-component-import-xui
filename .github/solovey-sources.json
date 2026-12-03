@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "references": {
+    "backend.module": "github.com/AviaryDevs/solovey-backend",
+    "component-import-xui.module": "github.com/AviaryDevs/solovey-component-import-xui",
+    "contracts.module": "github.com/AviaryDevs/solovey-contracts",
+    "frontend.repository": "MalenkiySolovey/solovey-frontend",
+    "host.module": "github.com/AviaryDevs/solovey-host"
+  },
+  "registryProjectionSHA256": "74ad152380413ab2c7a2a3f866817f1f453bb5f4647f6ee843db9821ea1254f5"
+}
