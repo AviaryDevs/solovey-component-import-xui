@@ -1,0 +1,75 @@
+//go:build !minimal
+
+package importxui
+
+import (
+	"context"
+	"time"
+
+	"github.com/AviaryDevs/solovey-backend/storage/model"
+	"github.com/AviaryDevs/solovey-component-import-xui/preview"
+	"github.com/AviaryDevs/solovey-component-import-xui/source"
+	"github.com/AviaryDevs/solovey-ui/service"
+
+	"gorm.io/gorm"
+)
+
+func planHistorical(ctx context.Context, src *source.Database, plan *MigrationPlan) error {
+	return preview.AddHistorical(ctx, src, plan)
+}
+
+func (s *applyState) applyHistorical(ctx context.Context, tx *gorm.DB, src *source.Database, opts ApplyOptions) error {
+	if !s.hasKind(KindHistory) {
+		return nil
+	}
+	item := s.item(KindHistory, "traffic")
+	if item.Action == ActionSkip {
+		return nil
+	}
+	if err := checkContext(ctx); err != nil {
+		return err
+	}
+	now := time.Now().Unix()
+	if opts.Now != nil {
+		now = opts.Now()
+	}
+	var stats []model.Stats
+	clients, err := src.Clients()
+	if err != nil {
+		return err
+	}
+	for _, row := range clients {
+		if row.Email == "" {
+			continue
+		}
+		if row.Up > 0 {
+			stats = append(stats, model.Stats{DateTime: now, Resource: "client", Tag: row.Email, Direction: true, Traffic: row.Up})
+		}
+		if row.Down > 0 {
+			stats = append(stats, model.Stats{DateTime: now, Resource: "client", Tag: row.Email, Direction: false, Traffic: row.Down})
+		}
+	}
+	outbounds, err := src.OutboundTraffics()
+	if err != nil {
+		return err
+	}
+	for _, row := range outbounds {
+		if row.Tag == "" {
+			continue
+		}
+		if row.Up > 0 {
+			stats = append(stats, model.Stats{DateTime: now, Resource: "outbound", Tag: row.Tag, Direction: true, Traffic: row.Up})
+		}
+		if row.Down > 0 {
+			stats = append(stats, model.Stats{DateTime: now, Resource: "outbound", Tag: row.Tag, Direction: false, Traffic: row.Down})
+		}
+	}
+	if err := (&service.StatsService{}).ImportHistoricalObservations(tx, stats); err != nil {
+		return err
+	}
+	s.report.Summary.Historical.Total = len(stats)
+	s.report.Summary.Historical.Imported = len(stats)
+	s.report.warn("historical_aggregated_only")
+	s.progress("historical", "stats")
+	return nil
+}
