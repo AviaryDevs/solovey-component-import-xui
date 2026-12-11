@@ -28,7 +28,7 @@ test('rejects a modified source projection with the old digest', () => {
 })
 
 test('admits Backend model and SQLite identity packages, not its destination owner', () => {
-  verifyClosure(references, lock, [own, backend, host], [`${own}/source`, `${backend}/storage/model`, `${backend}/storage/sqliteident`])
+  verifyClosure(references, lock, [own, backend, host], [`${own}/source`, `${backend}/storage/model`, `${backend}/storage/entityidentity`, `${backend}/storage/sqliteident`])
   assert.throws(() => verifyClosure(references, lock, [own, backend], [`${backend}/storage/sqlite`]), /destination database owner/)
   assert.throws(() => verifyClosure(references, lock, [own, backend, host], [`${host}/coreruntime`]), /Panel runtime/)
   const oldBackend = backend.replace(/\/[^/]+\//, '/PreviousOwner/')
