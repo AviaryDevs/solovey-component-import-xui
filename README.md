@@ -17,8 +17,9 @@ values. TLS matching operates on rows supplied by the destination owner; it
 cannot query or write the Panel database. `preview` classifies normalized Plan
 items built from these conversions and Panel-supplied destination facts. It
 blocks incomplete mappings and produces a revision independent of the staging
-path. Source and preview tests run here. Preview approval, Apply, rollback and
-integrated compatibility tests stay with Product and the resource owners.
+path. `application` validates operator choices against a freshly rebuilt
+proposal and projects imported aggregate traffic. The Panel owns the approved
+source, destination conflict queries, transaction, backup and rollback.
 
 `frontend/` owns the existing Panel Import contribution and Backup slot,
 including its locales. It uses the public SDK commit recorded in

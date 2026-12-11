@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url'
 const read = file => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'))
 const owner = '[A-Za-z0-9-]+'
 const firstParty = /^(github\.com\/[^/]+\/solovey-[a-z0-9-]+)(?=\/|$)/i
-const backendPackages = ['security', 'entityidentity', 'storage/model', 'storage/sqliteident']
+const backendPackages = ['security', 'entityidentity', 'storage/model', 'storage/entityidentity', 'storage/sqliteident']
 
 export function verifyProjection({ version, references, registryProjectionSHA256 }) {
   const modules = {
