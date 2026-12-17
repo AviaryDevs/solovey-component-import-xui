@@ -27,6 +27,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c
         with:
@@ -44,6 +45,8 @@ jobs:
           go mod verify
           node --test tools/source-inputs.test.mjs
           node tools/source-inputs.mjs deps
+          git merge-base --is-ancestor 1fa50c625dfa6fcdafc1bc77635802a1f721500d HEAD
+          git merge-base --is-ancestor cdec7604cb5bccb5bce7df91e7f399bd759c2dda HEAD
       - run: go test -race -count=1 ./...
       - run: go vet ./...
       - run: git diff --exit-code
@@ -56,6 +59,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - name: Read accepted Frontend SDK commit
         id: sdk
