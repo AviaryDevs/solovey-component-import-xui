@@ -1,19 +1,18 @@
-package singboxconfig
+package application
 
 import (
 	"encoding/json"
 	"fmt"
 	"strings"
-
-	"github.com/AviaryDevs/solovey-runtime/config/baseconfig"
 )
 
 // MergeMappedRouting merges migrated route rules / rule sets and DNS
 // servers/rules into an existing base sing-box config. Existing operator-owned
-// rules are preserved, while tag-based collections stay idempotent.
-func MergeMappedRouting(current string, mapped map[string]any) (string, bool, error) {
+// rules are preserved, while tag-based collections stay idempotent. The caller
+// supplies its canonical default for an uninitialized destination.
+func MergeMappedRouting(current, defaultConfig string, mapped map[string]any) (string, bool, error) {
 	if strings.TrimSpace(current) == "" {
-		current = baseconfig.DefaultBaseConfig
+		current = defaultConfig
 	}
 	cfg := map[string]json.RawMessage{}
 	if err := json.Unmarshal([]byte(current), &cfg); err != nil {

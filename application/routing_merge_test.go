@@ -1,17 +1,17 @@
-package singboxconfig
+package application
 
 import (
 	"encoding/json"
 	"testing"
 )
 
-func TestMergeMappedRoutingSeedsDefaultBaseConfig(t *testing.T) {
+func TestMergeMappedRoutingSeedsCallerDefault(t *testing.T) {
 	mapped := map[string]any{
 		"route": map[string]any{
 			"rules": []any{map[string]any{"action": "route", "outbound": "direct"}},
 		},
 	}
-	merged, changed, err := MergeMappedRouting("", mapped)
+	merged, changed, err := MergeMappedRouting("", `{"route":{"rules":[{"action":"sniff"},{"action":"hijack-dns","protocol":"dns"}]}}`, mapped)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -71,7 +71,7 @@ func TestMergeMappedRoutingDeduplicatesRulesAndTaggedCollections(t *testing.T) {
 		},
 	}
 
-	merged, changed, err := MergeMappedRouting(current, mapped)
+	merged, changed, err := MergeMappedRouting(current, "", mapped)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -117,7 +117,7 @@ func TestMergeMappedRoutingKeepsExistingDNSKnobs(t *testing.T) {
 			"final":   "new",
 		},
 	}
-	merged, changed, err := MergeMappedRouting(current, mapped)
+	merged, changed, err := MergeMappedRouting(current, "", mapped)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -139,7 +139,7 @@ func TestMergeMappedRoutingKeepsExistingDNSKnobs(t *testing.T) {
 }
 
 func TestMergeMappedRoutingReportsNoChangeForEmptyMappedConfig(t *testing.T) {
-	merged, changed, err := MergeMappedRouting(`{"dns":{},"route":{}}`, map[string]any{})
+	merged, changed, err := MergeMappedRouting(`{"dns":{},"route":{}}`, "", map[string]any{})
 	if err != nil {
 		t.Fatal(err)
 	}
